@@ -1,0 +1,60 @@
+{
+  "name": "google-trends-for-agent",
+  "version": "0.2.69",
+  "description": "Google Trends 搜索热度接入：把提供四个 trends_* 工具的本地 stdio MCP 服务 gtfa-mcp 声明为 AGH 连接，并提供接入自检与取数约定技能。",
+  "keywords": [
+    "agnes-plugin",
+    "mcp",
+    "google-trends",
+    "search-interest",
+    "calibration"
+  ],
+  "homepage": "https://meka.im/google-trends-for-agent",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meka-im/google-trends-for-agent.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "mcp.json",
+    "SETUP.md",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": ">=20"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "Google Trends for Agent 接入",
+          "summary": "声明提供四个 trends_* 工具的本地 stdio MCP 服务 gtfa-mcp，附带接入自检工具与取数约定技能。",
+          "description": "Google Trends for Agent 是一个独立的搜索热度产品，提供 CLI（gtfa）、本地 stdio MCP 服务（gtfa-mcp）与 Apify 托管 MCP 网关。本插件用 mcp.json 声明本地 stdio MCP 服务（npx -y -p google-trends-for-agent gtfa-mcp），由它注册 trends_ask / trends_snapshot / trends_compare / trends_now 四个原生工具，APIFY_TOKEN 只作占位符且仅在 Actor egress 下需要。插件另注册一个只读工具报告声明、可执行文件与凭据是否就位，并附技能说明真实参数、标定口径与限流应对；托管网关只作为另一种 Actor 交互方式在 SETUP 中说明，本插件不声明它。",
+          "locales": {
+            "en": {
+              "displayName": "Google Trends for Agent bridge",
+              "summary": "Declares the local stdio gtfa-mcp server that provides the four native trends_* tools, plus a read-only readiness check and usage guidance skill.",
+              "description": "Google Trends for Agent is a standalone search-interest product with a CLI, a local stdio MCP server, and an Apify-hosted MCP gateway. This plugin declares the local stdio server (npx -y -p google-trends-for-agent gtfa-mcp) in mcp.json, and that server registers the four native tools trends_ask, trends_snapshot, trends_compare and trends_now. APIFY_TOKEN is only a placeholder and is needed solely for Actor egress. A read-only tool reports the declared command, local executables and credential state, and a bundled skill documents the real parameters, calibration semantics and rate-limit handling. The hosted gateway is described in SETUP as an alternative Actor interface and is not declared here."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ]
+  }
+}

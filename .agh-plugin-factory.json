@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "google-trends-for-agent",
+  "version": "0.2.69",
+  "canonicalId": "npm:google-trends-for-agent@0.2.69",
+  "originRepo": "meka-im/google-trends-for-agent",
+  "sourceDigest": "sha256:10f9b748782fcc1a8c64373999aaf0e456c1740feea56363ed126dbada367802",
+  "candidateDigest": "sha256:1077d0176d54102108d1464e228dd14a1baadaf93fdf012c647a56c395359cc5",
+  "updatedAt": "2026-12-19T04:04:35.305Z"
+}
